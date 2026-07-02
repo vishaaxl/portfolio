@@ -158,10 +158,14 @@ export default function Home() {
         </section>
 
         <section className="mt-10 grid gap-5 xl:grid-cols-2">
-          {projects.map((project, index) => (
-            <article
+          {projects.map((project) => (
+            <a
               key={project.href}
-              className="group overflow-hidden rounded-[1.6rem] border border-slate-200/70 bg-white p-4 shadow-[0_10px_30px_rgba(15,23,42,0.05)] transition duration-300 hover:-translate-y-1"
+              href={project.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Open ${project.title} project`}
+              className="group block overflow-hidden rounded-[1.6rem] border border-slate-200/70 bg-white p-4 shadow-[0_10px_30px_rgba(15,23,42,0.05)] transition duration-300 hover:-translate-y-1"
             >
               <div className={`relative overflow-hidden rounded-[1.1rem] bg-linear-to-br ${project.accent} p-4`}>
                 <div className="relative h-56 w-full overflow-hidden rounded-[1.1rem]">
@@ -211,17 +215,12 @@ export default function Home() {
                   ))}
                 </ul>
 
-                <a
-                  href={project.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-5 inline-flex items-center text-sm font-semibold text-stone-900"
-                >
+                <span className="mt-5 inline-flex items-center text-sm font-semibold text-stone-900">
                   Visit the live site for full product details
                   <span className="ml-2">↗</span>
-                </a>
+                </span>
               </div>
-            </article>
+            </a>
           ))}
         </section>
 
